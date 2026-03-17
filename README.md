@@ -1,29 +1,26 @@
-# Cifrul Playfair (Varianta 5x5)
+Cerinta: Cifrul Playfair
 
-[cite_start]Acest proiect reprezintă o implementare a codării și decodării unui mesaj folosind o variantă a cifrului Playfair[cite: 16].
+Veți avea de implementat codarea şi decodarea pentru o variantă a cifrurilor Playfair. Există mai multe variante, vom alege una cât mai simplă. În continuare, aveti pasii encodării, decodarea fiind făcută în sens invers:
 
-## Descrierea Algoritmului
+1. Primiti o cheie.
 
-### 1. Construirea Matricei
-* [cite_start]Se folosește o matrice de 5x5[cite: 21].
-* [cite_start]Matricea se populează inițial cu literele unei chei primite, parcurgând matricea pe linii, sărind peste literele care se repetă[cite: 19, 21].
-* [cite_start]Ulterior, matricea este completată cu restul literelor din alfabetul limbii engleze care nu au fost deja scrise, în ordine alfabetică[cite: 22, 24].
-* [cite_start]Dacă litera "J" apare în cheie sau în mesajele ce trebuie codate, aceasta va fi înlocuită automat cu litera "I"[cite: 23, 24]. [cite_start]Prin eliminarea literei "J", alfabetul rămâne cu exact 25 de litere, număr egal cu cel al căsuțelor din matrice[cite: 24].
+2. Aveți o matrice de 5x5, inițial goală. Veți pune, începând de pe prima poziție (prima linie, prima coloană), literele din cheie, parcurgând matricea pe linii, fără repetiții (dacă o literă din cheie a fost scrisă anterior, o săriti). Ulterior, matricea va fi completată cu literele care nu au fost deja scrise, în ordine alfabetică.
+*Observaţie:* Dacă litera J apare în cheie, este înlocuită cu litera I. Ulterior, în matrice, litera J nu va fi scrisă. În continuare, dacă în mesajele care trebuie codate există litera J, va fi înlocuită cu litera I. Se va folosi alfabetul limbii engleze (care are 26 de litere, iar fără J exact 25, câte căsuţe are matricea).
 
-### 2. Pregătirea Mesajului
-* [cite_start]Mesajul care trebuie codat este împărțit în perechi de câte două litere, ignorând spațiile[cite: 25].
-* [cite_start]Dacă există două litere identice în aceeași pereche, va fi inserat un "X" între ele [cite: 26] [cite_start](Exemplu: *ACEEASI* devine *AC EX EA SI* [cite: 27]).
-* [cite_start]Dacă se obține un număr impar de litere, ultima pereche va fi completată cu litera "X" [cite: 26] [cite_start](Exemplu: *COOPTAT* devine *CO OP TA TX* [cite: 28]).
+3. După construirea matricei, veți împărți mesajul care trebuie codat în perechi de câte două litere, ignorând spațiile. Dacă aveți un număr impar de litere, veți completa ultima pereche cu X. Dacă aveți două litere identice în aceeași pereche, va fi inserat un X între ele.
+*Exemplu:* Pentru cuvântul ACEEASI, împărţirea va fi: AC EX EA SI.
+*Exemplu:* Pentru cuvântul COOPTAT, împărţirea va fi: CO OP TA TX.
 
-### 3. Regulile de Codare
-[cite_start]*Decodarea se face aplicând pașii în sens invers[cite: 18].*
+4. Pentru fiecare pereche, începem acum encodarea. Dacă literele se află pe aceeași linie în matrice, atunci fiecare dintre ele va fi înlocuită cu litera din dreapta din matrice (de pe aceeași linie).
+*Observaţie:* Dacă litera de înlocuit este ultima de pe linie, atunci se va face ciclic, fiind înlocuită cu prima literă de pe linia ei.
 
-* [cite_start]**Regula Liniei:** Dacă literele se află pe aceeași linie în matrice, fiecare dintre ele va fi înlocuită cu litera din dreapta din matrice[cite: 29]. [cite_start]Dacă litera de înlocuit este ultima de pe linie, înlocuirea se va face ciclic cu prima literă de pe linia ei[cite: 30].
-* [cite_start]**Regula Coloanei:** Dacă cele două litere se află pe aceeași coloană, se va înlocui fiecare cu litera de sub[cite: 31]. [cite_start]Similar, dacă litera de înlocuit este ultima de pe coloană, se va înlocui cu prima de pe coloana ei[cite: 32].
-* [cite_start]**Regula Dreptunghiului:** Dacă literele nu se află nici pe aceeași linie, nici pe aceeași coloană, ele sunt colțurile unui dreptunghi[cite: 33]. [cite_start]Fiecare literă este înlocuită cu litera din colțul dreptunghiului de pe aceeași linie cu ea, dar de pe coloana celeilalte din pereche[cite: 34].
+5. Dacă cele două litere se află pe aceeași coloană, se va înlocui fiecare cu litera de sub.
+*Observaţie:* Similar, dacă litera de înlocuit este ultima de pe coloană, se va înlocui cu prima de pe coloana ei.
 
-## Formatul de Input
-Programul așteaptă datele structurate pe trei linii:
-1. [cite_start]**Linia 1:** Operația care trebuie realizată ("codare" sau "decodare")[cite: 41].
-2. [cite_start]**Linia 2:** Cheia[cite: 42].
-3. [cite_start]**Linia 3:** Mesajul de codat/decodat[cite: 43].
+6. Dacă literele nu se află nici pe aceeași linie, nici pe aceeași coloană, atunci ele sunt colțurile unui dreptunghi. Vor fi înlocuite cu celelalte două colțuri ale dreptunghiului în felul următor: fiecare literă este înlocuită cu litera din coltul dreptunghiului de pe aceeasi linie cu ea, dar de pe coloana celeilalte din pereche.
+
+## Input
+
+1. Pe prima linie, veți avea unul dintre cuvintele "codare" sau "decodare", în funcție de operația care trebuie realizată.
+2. Pe a doua linie, va fi cheia.
+3. Pe a treia linie, mesajul de codat/decodat.
